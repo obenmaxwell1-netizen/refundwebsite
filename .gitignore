@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Raw Ctrl+S backup snapshot (original site before rebrand)
+Trust Global Edge Bank Ltd - Home.html
+Trust Global Edge Bank Ltd - Home_files/
+
+# Dependencies & logs
+node_modules/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

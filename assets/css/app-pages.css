@@ -1,0 +1,215 @@
+.tbf-auth-page {
+    min-height: calc(100vh - 140px);
+    padding: 130px 0 80px;
+    background: linear-gradient(135deg, #13223b 0%, #1d3154 60%, #13223b 100%);
+}
+
+.tbf-auth-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    padding: 40px 36px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.tbf-auth-card .auth-logo {
+    max-height: 46px;
+    margin-bottom: 18px;
+}
+
+.tbf-auth-card h2 {
+    font-family: 'Exo', sans-serif;
+    font-weight: 700;
+    color: #13223b;
+    margin-bottom: 6px;
+}
+
+.tbf-auth-card .auth-subtitle {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.tbf-status-box {
+    display: none;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+}
+
+.tbf-status-box.show {
+    display: block;
+}
+
+.tbf-status-box.is-error {
+    background: #fdecec;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+.tbf-status-box.is-success {
+    background: #e9f9ef;
+    color: #18794e;
+    border: 1px solid #b8e6cb;
+}
+
+.tbf-status-box.is-info {
+    background: #eaf4fe;
+    color: #175cd3;
+    border: 1px solid #b9d9fb;
+}
+
+.tbf-subpage-hero {
+    padding: 140px 0 60px;
+    background: linear-gradient(135deg, #13223b 0%, #1d3154 65%, #13223b 100%);
+    color: #fff;
+    text-align: center;
+}
+
+.tbf-subpage-hero h1 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.tbf-subpage-hero p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+.tbf-header-solid {
+    background-color: #14233c !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+}
+
+.tbf-dash-section {
+    background: #f5f7fb;
+    min-height: calc(100vh - 80px);
+    padding: 110px 0 60px;
+}
+
+.tbf-stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 20px rgba(19, 34, 59, 0.06);
+    height: 100%;
+    border-left: 4px solid hsl(var(--base));
+}
+
+.tbf-stat-card .stat-label {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+    margin-bottom: 6px;
+}
+
+.tbf-stat-card .stat-value {
+    font-family: 'Exo', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #13223b;
+    word-break: break-word;
+}
+
+.tbf-panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 4px 20px rgba(19, 34, 59, 0.06);
+    margin-bottom: 24px;
+}
+
+.tbf-panel h4,
+.tbf-panel h5 {
+    font-family: 'Exo', sans-serif;
+    font-weight: 700;
+    color: #13223b;
+}
+
+.tbf-dash-tabs .nav-link {
+    color: #344054;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 9px 16px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: #e9edf5;
+    border: 0;
+}
+
+.tbf-dash-tabs .nav-link.active {
+    background: hsl(var(--base));
+    color: #fff;
+}
+
+.tbf-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.tbf-badge-pending { background: #fff4e5; color: #b54708; }
+.tbf-badge-active,
+.tbf-badge-completed,
+.tbf-badge-approved,
+.tbf-badge-verified,
+.tbf-badge-paid { background: #e9f9ef; color: #18794e; }
+.tbf-badge-rejected,
+.tbf-badge-failed,
+.tbf-badge-frozen,
+.tbf-badge-closed,
+.tbf-badge-cancelled { background: #fdecec; color: #b42318; }
+.tbf-badge-unverified { background: #eef2f6; color: #475467; }
+
+.tbf-empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: #6c757d;
+}
+
+.tbf-policy-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 36px;
+    box-shadow: 0 4px 24px rgba(19, 34, 59, 0.06);
+    line-height: 1.75;
+    color: #344054;
+}
+
+.tbf-branch-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 4px 20px rgba(19, 34, 59, 0.06);
+    height: 100%;
+    border-top: 3px solid hsl(var(--base));
+}
+
+.tbf-form-hint {
+    font-size: 0.82rem;
+    color: #6c757d;
+    margin-top: 4px;
+}
+
+.tbf-auth-divider {
+    border-top: 1px solid #eaecf0;
+    margin: 22px 0;
+}
+
+@media (max-width: 575px) {
+    .tbf-auth-card {
+        padding: 28px 20px;
+    }
+    .tbf-panel {
+        padding: 18px;
+    }
+}
+

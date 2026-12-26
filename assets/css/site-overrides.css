@@ -1,0 +1,20 @@
+.lightcase-icon-spin:before {
+    font-family: 'Line Awesome Free';
+    font-weight: 900;
+    content: "\f1ce";
+}
+
+.lightcase-icon-close:before {
+    content: "\f00d";
+    font-family: 'Line Awesome Free';
+    font-weight: 900;
+}
+
+.hero-section-bg {
+    background-image: url('../images/banner.jpg');
+}
+
+.why-choose-bg {
+    background-image: url('../images/why-choose-bg.jpg');
+}
+

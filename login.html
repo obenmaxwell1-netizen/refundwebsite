@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustBridge Finance Ltd - Sign In</title>
+    <link rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-icon">
+    <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./assets/css/all.min.css" rel="stylesheet">
+    <link href="./assets/css/line-awesome.min.css" rel="stylesheet">
+    <link href="./assets/css/main.css" rel="stylesheet">
+    <link href="./assets/css/color.css" rel="stylesheet">
+    <link href="./assets/css/iziToast.min.css" rel="stylesheet">
+    <link href="./assets/css/iziToast_custom.css" rel="stylesheet">
+    <link href="./assets/css/app-pages.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header tbf-header-solid">
+        <div class="header__bottom">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg flex-wrap align-items-center justify-content-between p-0">
+                    <a class="site-logo site-title" href="./index.html">
+                        <img src="./assets/images/logo.png" alt="TrustBridge Finance Ltd">
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="menu-toggle"></span>
+                    </button>
+                    <div class="collapse navbar-collapse mt-lg-0 mt-3" id="navbarSupportedContent">
+                        <ul class="navbar-nav main-menu m-auto">
+                            <li><a href="./index.html">Home</a></li>
+                            <li><a href="./index.html#about">About Us</a></li>
+                            <li><a href="./index.html#services">Services</a></li>
+                            <li><a href="./index.html#faq">FAQ</a></li>
+                            <li><a href="./branches.html">Branches</a></li>
+                            <li><a href="./contact.html">Contact</a></li>
+                        </ul>
+                        <div class="nav-right">
+                            <a class="btn btn-sm header-base-button me-3 py-2" href="./login.html">Sign In</a>
+                            <a class="btn btn-sm btn--base py-2 text-white" href="./register.html">Sign Up</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tbf-auth-page">
+        <div class="container">
+            <div class="tbf-auth-card">
+                <div class="text-center">
+                    <a href="./index.html"><img class="auth-logo" src="./assets/images/logo.png" alt="TrustBridge Finance Ltd"></a>
+                    <h2>Welcome Back</h2>
+                    <p class="auth-subtitle">Sign in to manage your TrustBridge Finance Ltd account.</p>
+                </div>
+
+                <div id="authStatus" class="tbf-status-box" role="alert"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input type="email" class="form-control form--control" id="loginEmail" name="email" maxlength="254" placeholder="you@example.com" required autocomplete="email">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input type="password" class="form-control form--control" id="loginPassword" name="password" maxlength="128" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn--base w-100 text-white" id="loginSubmit">Sign In</button>
+                </form>
+
+                <div class="tbf-auth-divider"></div>
+                <p class="text-center mb-0 small text-muted">
+                    New to TrustBridge Finance Ltd? <a href="./register.html" class="text--base fw-semibold">Open an Account</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/iziToast.min.js"></script>
+    <script src="./assets/js/supabase-client.js"></script>
+    <script src="./assets/js/auth-pages.js"></script>
+</body>
+</html>
+

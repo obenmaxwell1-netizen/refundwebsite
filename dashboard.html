@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustBridge Finance Ltd - Dashboard</title>
+    <link rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-icon">
+    <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./assets/css/all.min.css" rel="stylesheet">
+    <link href="./assets/css/line-awesome.min.css" rel="stylesheet">
+    <link href="./assets/css/main.css" rel="stylesheet">
+    <link href="./assets/css/color.css" rel="stylesheet">
+    <link href="./assets/css/iziToast.min.css" rel="stylesheet">
+    <link href="./assets/css/iziToast_custom.css" rel="stylesheet">
+    <link href="./assets/css/app-pages.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header tbf-header-solid">
+        <div class="header__bottom">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg flex-wrap align-items-center justify-content-between p-0">
+                    <a class="site-logo site-title" href="./index.html">
+                        <img src="./assets/images/logo.png" alt="TrustBridge Finance Ltd">
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="menu-toggle"></span>
+                    </button>
+                    <div class="collapse navbar-collapse mt-lg-0 mt-3" id="navbarSupportedContent">
+                        <ul class="navbar-nav main-menu m-auto">
+                            <li><a href="./index.html">Home</a></li>
+                            <li><a class="active" href="./dashboard.html">Dashboard</a></li>
+                            <li><a href="./branches.html">Branches</a></li>
+                            <li><a href="./contact.html">Contact</a></li>
+                        </ul>
+                        <div class="nav-right">
+                            <span id="navUserEmail" class="text-white-50 small me-3 d-none d-md-inline"></span>
+                            <button type="button" id="logoutBtn" class="btn btn-sm btn--base py-2 text-white">Sign Out</button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tbf-dash-section">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1" id="dashWelcome">Account Dashboard</h2>
+                    <p class="text-muted mb-0">Manage your TrustBridge Finance Ltd balance, plans, beneficiaries, and profile.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="tbf-stat-card">
+                        <div class="stat-label">Available Balance</div>
+                        <div class="stat-value" id="statBalance">$0.00</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="tbf-stat-card">
+                        <div class="stat-label">Account Number</div>
+                        <div class="stat-value" id="statAccountNumber">—</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="tbf-stat-card">
+                        <div class="stat-label">Account Status</div>
+                        <div class="stat-value" id="statAccountStatus">—</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="tbf-stat-card">
+                        <div class="stat-label">KYC Status</div>
+                        <div class="stat-value" id="statKycStatus">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav tbf-dash-tabs mb-4" id="dashTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-overview" data-bs-toggle="pill" data-bs-target="#pane-overview" type="button" role="tab">Overview</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-deposit" data-bs-toggle="pill" data-bs-target="#pane-deposit" type="button" role="tab">Deposit</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-withdraw" data-bs-toggle="pill" data-bs-target="#pane-withdraw" type="button" role="tab">Withdraw</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-loans" data-bs-toggle="pill" data-bs-target="#pane-loans" type="button" role="tab">Loans</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-plans" data-bs-toggle="pill" data-bs-target="#pane-plans" type="button" role="tab">FDR &amp; DPS Plans</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-beneficiaries" data-bs-toggle="pill" data-bs-target="#pane-beneficiaries" type="button" role="tab">Beneficiaries</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-profile" data-bs-toggle="pill" data-bs-target="#pane-profile" type="button" role="tab">Profile</button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- Overview -->
+                <div class="tab-pane fade show active" id="pane-overview" role="tabpanel">
+                    <div class="tbf-panel">
+                        <h4 class="mb-3">Recent Transactions</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Charge</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deposit -->
+                <div class="tab-pane fade" id="pane-deposit" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Request a Deposit</h4>
+                                <p class="small text-muted">Deposit requests are saved as <strong>pending</strong> until verified and confirmed on the server.</p>
+                                <form id="depositForm" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="depositGateway">Payment Gateway</label>
+                                        <select id="depositGateway" class="form-select form--control" required>
+                                            <option value="Bank Transfer">Bank Transfer</option>
+                                            <option value="Stripe">Stripe</option>
+                                            <option value="PayPal">PayPal</option>
+                                            <option value="Paystack">Paystack</option>
+                                            <option value="Flutterwave">Flutterwave</option>
+                                            <option value="Skrill">Skrill</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="depositAmount">Amount (USD)</label>
+                                        <input type="number" step="0.01" min="1" class="form-control form--control" id="depositAmount" placeholder="100.00" required>
+                                    </div>
+                                    <button type="submit" class="btn btn--base w-100 text-white">Submit Deposit Request</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Deposit History</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Reference</th>
+                                                <th>Gateway</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="depositsBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Withdraw -->
+                <div class="tab-pane fade" id="pane-withdraw" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Request a Withdrawal</h4>
+                                <p class="small text-muted">Destination numbers are automatically masked before saving. Balance changes occur only after server-side verification.</p>
+                                <form id="withdrawForm" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="withdrawMethod">Method</label>
+                                        <select id="withdrawMethod" class="form-select form--control" required>
+                                            <option value="Bank Wire">Bank Wire</option>
+                                            <option value="ACH Transfer">ACH Transfer</option>
+                                            <option value="PayPal">PayPal</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="withdrawAmount">Amount (USD)</label>
+                                        <input type="number" step="0.01" min="1" class="form-control form--control" id="withdrawAmount" placeholder="50.00" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="withdrawDestination">Destination Account / ID</label>
+                                        <input type="text" class="form-control form--control" id="withdrawDestination" minlength="4" maxlength="120" placeholder="Enter destination account" required>
+                                    </div>
+                                    <button type="submit" class="btn btn--base w-100 text-white">Submit Withdrawal Request</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Withdrawal History</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Reference</th>
+                                                <th>Method</th>
+                                                <th>Destination</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="withdrawalsBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loans -->
+                <div class="tab-pane fade" id="pane-loans" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Apply for a Loan</h4>
+                                <form id="loanForm" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="loanPlanSelect">Loan Plan</label>
+                                        <select id="loanPlanSelect" class="form-select form--control" required></select>
+                                        <div class="tbf-form-hint" id="loanPlanRange"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="loanAmount">Requested Amount (USD)</label>
+                                        <input type="number" step="0.01" min="1" class="form-control form--control" id="loanAmount" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="loanPurpose">Purpose (optional)</label>
+                                        <textarea class="form-control form--control" id="loanPurpose" rows="2" maxlength="1000" placeholder="Briefly describe how you will use the loan"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--base w-100 text-white">Submit Application</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Your Loan Applications</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Plan</th>
+                                                <th>Requested</th>
+                                                <th>Rate</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="loanAppsBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FDR & DPS Plans -->
+                <div class="tab-pane fade" id="pane-plans" role="tabpanel">
+                    <div class="tbf-panel">
+                        <h4 class="mb-3">Fixed Deposit Receipt (FDR) Plans</h4>
+                        <div class="row g-3" id="fdrPlansGrid"></div>
+                    </div>
+                    <div class="tbf-panel">
+                        <h4 class="mb-3">Deposit Pension Scheme (DPS) Plans</h4>
+                        <div class="row g-3" id="dpsPlansGrid"></div>
+                    </div>
+                </div>
+
+                <!-- Beneficiaries -->
+                <div class="tab-pane fade" id="pane-beneficiaries" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Add Beneficiary</h4>
+                                <form id="beneficiaryForm" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="benBankName">Bank Name</label>
+                                        <input type="text" class="form-control form--control" id="benBankName" maxlength="150" placeholder="TrustBridge Finance Ltd" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="benAccountName">Account Holder Name</label>
+                                        <input type="text" class="form-control form--control" id="benAccountName" maxlength="150" placeholder="Recipient full name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="benAccountNumber">Account Number</label>
+                                        <input type="text" class="form-control form--control" id="benAccountNumber" minlength="4" maxlength="34" placeholder="Enter account number" required>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="benInternal">
+                                        <label class="form-check-label" for="benInternal">Internal TrustBridge Finance Ltd account</label>
+                                    </div>
+                                    <button type="submit" class="btn btn--base w-100 text-white">Save Beneficiary</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="tbf-panel">
+                                <h4 class="mb-3">Saved Beneficiaries</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Bank</th>
+                                                <th>Name</th>
+                                                <th>Account</th>
+                                                <th>Type</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="beneficiariesBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="tab-pane fade" id="pane-profile" role="tabpanel">
+                    <div class="tbf-panel">
+                        <h4 class="mb-3">Profile Details</h4>
+                        <form id="profileForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profEmail">Email Address</label>
+                                <input type="email" class="form-control form--control" id="profEmail" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profKyc">KYC Verification Status</label>
+                                <input type="text" class="form-control form--control" id="profKyc" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profFullName">Full Name</label>
+                                <input type="text" class="form-control form--control" id="profFullName" maxlength="150">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profPhone">Phone Number</label>
+                                <input type="text" class="form-control form--control" id="profPhone" maxlength="40">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profAddress">Address</label>
+                                <input type="text" class="form-control form--control" id="profAddress" maxlength="300">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="profCountry">Country</label>
+                                <input type="text" class="form-control form--control" id="profCountry" maxlength="100">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn--base text-white px-4">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/iziToast.min.js"></script>
+    <script src="./assets/js/supabase-client.js"></script>
+    <script src="./assets/js/dashboard.js"></script>
+</body>
+</html>
+
