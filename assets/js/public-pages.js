@@ -79,6 +79,19 @@
                     if (b.city || b.country) {
                         card.appendChild(el('p', 'small mb-1', [b.city, b.country].filter(Boolean).join(', ')));
                     }
+                    if (b.phone) {
+                        const phoneClean = String(b.phone).replace(/[^\d+]/g, '');
+                        const phoneP = el('p', 'small mb-1');
+                        phoneP.appendChild(document.createTextNode('Phone: '));
+                        if (/^\+?\d{7,15}$/.test(phoneClean)) {
+                            const link = el('a', 'text-decoration-none text-dark fw-semibold', b.phone);
+                            link.setAttribute('href', `tel:${phoneClean}`);
+                            phoneP.appendChild(link);
+                        } else {
+                            phoneP.appendChild(document.createTextNode(String(b.phone)));
+                        }
+                        card.appendChild(phoneP);
+                    }
                     if (b.email) {
                         card.appendChild(el('p', 'small mb-1', `Email: ${b.email}`));
                     }

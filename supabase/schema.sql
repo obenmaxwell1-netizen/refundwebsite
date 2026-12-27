@@ -2,7 +2,7 @@
 -- TrustBridge Finance Ltd — Supabase PostgreSQL Schema & Initial Seed Data
 -- =============================================================================
 -- Built to mirror the site structure, content sections, plans, and core
--- account workflows of TrustBridge Finance Ltd (trustbridgefinanceltd.site).
+-- account workflows of TrustBridge Finance Ltd (trustbridgefinanceltd.com).
 --
 -- Security design highlights:
 --   * Row Level Security (RLS) is ENABLED on every table.
@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
     site_name       text NOT NULL,
     domain          text NOT NULL,
     contact_email   text NOT NULL CHECK (contact_email ~* '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
+    contact_phone   text,
     address         text NOT NULL,
     tagline         text NOT NULL,
     copyright_text  text NOT NULL,
@@ -650,13 +651,14 @@ FROM anon, authenticated;
 -- =============================================================================
 
 INSERT INTO public.site_settings (
-    id, site_name, domain, contact_email, address, tagline, copyright_text,
+    id, site_name, domain, contact_email, contact_phone, address, tagline, copyright_text,
     currency_code, currency_symbol, theme_base_h, theme_base_s, theme_base_l, social_links
 ) VALUES (
     1,
     'TrustBridge Finance Ltd',
-    'trustbridgefinanceltd.site',
-    'contact@trustbridgefinanceltd.site',
+    'trustbridgefinanceltd.com',
+    'contact@trustbridgefinanceltd.com',
+    '+1 (915) 227-2231',
     '7725 N Orange Blossom Trail, Orlando, Florida 32810',
     'We are a trusted financial partner committed to delivering excellence through innovation, security, and transparency',
     'Copyright © 2026 | TrustBridge Finance Ltd | All Right Reserved',
@@ -670,6 +672,7 @@ INSERT INTO public.site_settings (
     site_name = EXCLUDED.site_name,
     domain = EXCLUDED.domain,
     contact_email = EXCLUDED.contact_email,
+    contact_phone = EXCLUDED.contact_phone,
     address = EXCLUDED.address,
     tagline = EXCLUDED.tagline,
     copyright_text = EXCLUDED.copyright_text;

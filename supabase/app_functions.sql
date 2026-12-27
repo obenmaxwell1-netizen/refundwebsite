@@ -226,20 +226,22 @@ GRANT EXECUTE ON FUNCTION public.request_withdrawal(text, numeric, text) TO auth
 GRANT EXECUTE ON FUNCTION public.apply_for_loan(bigint, numeric, text) TO authenticated;
 
 -- Seed main headquarters branch (matches site footer) & readable policy copy
-INSERT INTO public.branches (name, address, city, country, email, routing_code) VALUES
-    ('Orlando Headquarters', '7725 N Orange Blossom Trail, Orlando, Florida 32810', 'Orlando', 'United States', 'contact@trustbridgefinanceltd.site', 'TBFUS33')
-ON CONFLICT (name) DO NOTHING;
+INSERT INTO public.branches (name, address, city, country, phone, email, routing_code) VALUES
+    ('Orlando Headquarters', '7725 N Orange Blossom Trail, Orlando, Florida 32810', 'Orlando', 'United States', '+1 (915) 227-2231', 'contact@trustbridgefinanceltd.com', 'TBFUS33')
+ON CONFLICT (name) DO UPDATE SET
+    phone = EXCLUDED.phone,
+    email = EXCLUDED.email;
 
 UPDATE public.policy_pages SET content =
-    'TrustBridge Finance Ltd is committed to transparent, customer-first financial services built on integrity, security, and accountability. For questions regarding our operational policies, please contact contact@trustbridgefinanceltd.site.'
+    'TrustBridge Finance Ltd is committed to transparent, customer-first financial services built on integrity, security, and accountability. For questions regarding our operational policies, please contact contact@trustbridgefinanceltd.com.'
 WHERE slug = 'company-policy';
 
 UPDATE public.policy_pages SET content =
-    'We respect your privacy and protect your personal information with strict access controls and encrypted transport. TrustBridge Finance Ltd does not sell or share account-holder data with third-party advertisers. To exercise your privacy rights, email contact@trustbridgefinanceltd.site.'
+    'We respect your privacy and protect your personal information with strict access controls and encrypted transport. TrustBridge Finance Ltd does not sell or share account-holder data with third-party advertisers. To exercise your privacy rights, email contact@trustbridgefinanceltd.com.'
 WHERE slug = 'privacy-policy';
 
 UPDATE public.policy_pages SET content =
-    'By accessing or using TrustBridge Finance Ltd services at trustbridgefinanceltd.site, you agree to provide accurate registration details, safeguard your account credentials, and comply with applicable financial regulations. Account activities requiring balance changes are subject to identity and OTP verification.'
+    'By accessing or using TrustBridge Finance Ltd services at trustbridgefinanceltd.com, you agree to provide accurate registration details, safeguard your account credentials, and comply with applicable financial regulations. Account activities requiring balance changes are subject to identity and OTP verification.'
 WHERE slug = 'terms-of-service';
 
 UPDATE public.policy_pages SET content =

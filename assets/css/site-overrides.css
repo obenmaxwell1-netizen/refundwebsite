@@ -18,3 +18,13 @@
     background-image: url('../images/why-choose-bg.jpg');
 }
 
+.footer-info-list a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-info-list a:hover {
+    color: hsl(var(--base));
+}
+

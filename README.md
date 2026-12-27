@@ -1,6 +1,6 @@
 # TrustBridge Finance Ltd
 
-Web application for **TrustBridge Finance Ltd** (`trustbridgefinanceltd.site`), connected to Supabase (Auth + PostgreSQL with Row Level Security).
+Web application for **TrustBridge Finance Ltd** (`trustbridgefinanceltd.com`), connected to Supabase (Auth + PostgreSQL with Row Level Security).
 
 ## Pages
 - `index.html` — Homepage (services, FDR/DPS/Loan plans, testimonials, FAQ, partners, newsletter)
@@ -36,3 +36,4 @@ WHERE id = (SELECT id FROM auth.users WHERE email = 'your-email@example.com');
 ## Security Notes
 - Only the public Supabase publishable key is used in `assets/js/supabase-client.js`; never commit `service_role` keys or personal access tokens.
 - For production deployment, move authentication sessions behind an `HttpOnly`, `Secure`, `SameSite=Lax` cookie Backend-for-Frontend (BFF) and enable MFA for admin accounts.
+

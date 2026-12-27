@@ -438,6 +438,7 @@
             document.getElementById('setSiteName').value = s.site_name || '';
             document.getElementById('setDomain').value = s.domain || '';
             document.getElementById('setEmail').value = s.contact_email || '';
+            document.getElementById('setPhone').value = s.contact_phone || '';
             document.getElementById('setAddress').value = s.address || '';
         }
 
@@ -584,6 +585,7 @@
                     site_name: String(document.getElementById('setSiteName').value || '').trim(),
                     domain: String(document.getElementById('setDomain').value || '').trim(),
                     contact_email: String(document.getElementById('setEmail').value || '').trim(),
+                    contact_phone: String(document.getElementById('setPhone').value || '').trim() || null,
                     address: String(document.getElementById('setAddress').value || '').trim()
                 });
                 notify('success', 'Site settings saved.');
