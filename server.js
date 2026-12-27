@@ -43,7 +43,7 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://bzrctbmqltznbkdnkjyz.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+    "default-src 'self'; script-src 'self' https://*.smartsuppchat.com https://*.smartsuppcdn.com; style-src 'self' 'unsafe-inline' https://*.smartsuppcdn.com; img-src 'self' data: https://*.smartsuppcdn.com; font-src 'self' data: https://*.smartsuppcdn.com; media-src 'self' https://*.smartsuppcdn.com; connect-src 'self' https://bzrctbmqltznbkdnkjyz.supabase.co https://*.smartsupp.com https://*.smartsuppchat.com https://*.smartsuppcdn.com wss://*.smartsupp.com wss://*.smartsuppchat.com; frame-src 'self' https://*.smartsuppchat.com https://*.smartsuppcdn.com https://www.smartsupp.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
 };
 
 function sendError(res, status, message) {
